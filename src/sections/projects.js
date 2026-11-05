@@ -6,6 +6,10 @@ function featured(p) {
 
 const heading = (area, lead) => `### ${area}${lead ? ` — ${lead}` : ""}`;
 
+export function selectedProjects({ projects }) {
+  return ["## ⭐ Selected Projects", projects.selected.map(featured).join("\n")].join("\n\n");
+}
+
 export default function projects({ projects }) {
   const groups = projects.featured.map((g) => [heading(g.area, g.lead), g.items.map(featured).join("\n")].join("\n\n"));
   const priv = projects.private.length

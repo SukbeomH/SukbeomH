@@ -13,8 +13,8 @@ const REQUIRED = {
   site: ["sections", "banners", "blog"],
   profile: ["name", "username", "role", "intro", "contact"],
   stack: ["groups"],
-  experience: ["roles", "history"],
-  projects: ["featured", "private"],
+  experience: ["roles", "certifications", "education"],
+  projects: ["selected", "featured", "private"],
 };
 
 /** config/ 와 content/ 의 JSON을 읽고 필수 키를 검증한다. 문제는 한 번에 모아서 보고한다. */

@@ -14,6 +14,14 @@
 
 📫 [Email](mailto:brent93.dev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sukbeomh) · [Blog](https://veritasgarage.tistory.com)
 
+## ⭐ Selected Projects
+
+- [**HExoskeleton**](https://github.com/SukbeomH/HExoskeleton) — AI 코딩 에이전트의 작업 세션을 연결하는 플러그인 모음. **router**는 Claude Code 세션을 라우팅하고, **hxsk**는 SPEC → PLAN → EXECUTE → VERIFY 워크플로우를 제공하며 Codex·Hermes도 지원합니다. <sub>`bash` `python stdlib` `Claude Code`</sub>
+- [**RAG-Bench**](https://github.com/SukbeomH/RAG-Bench) — 한국어 PDF RAG 구성을 비교·평가하는 벤치마크. PDF 파서 8종과 검색 파이프라인 조합 60가지를 비교해 프로덕션 구성 선정에 활용합니다. <sub>`LangGraph` `uv workspace` `RAGAS` `K8s`</sub>
+- [**kakao-cli**](https://github.com/SukbeomH/kakao-cli) — Android 카카오톡을 제어하는 CLI·TUI와 웹 기기 콘솔. DB 읽기 전용 조회와 adb UI 조작을 결합하고, redroid를 Docker Compose로 상시 운영합니다. <sub>`Python` `adb` `redroid` `Docker Compose`</sub>
+
+---
+
 ## 🛠 What I build
 
 - **Kubernetes 플랫폼** — Admission Webhook(Go), Helm · ArgoCD 배포, GPU 자원 할당 제어, Lease API 분산 락
@@ -43,13 +51,44 @@
 
 ---
 
+## 💼 Career
+
+- **2025.01 ~ 현재** · SK AX · Cloud · AI Platform Engineer (AI Innovation Lab)
+- **2022.07 ~ 2023.12** · (주) ACGR · Backend Developer
+
+<sub>상세 경력은 [LinkedIn](https://www.linkedin.com/in/sukbeomh)</sub>
+
+---
+
+## 🎓 교육·수료
+
+**OpenAI PartnerU** · 9개 과정 수료 · 2026.11
+
+<details>
+<summary>수료증 9개 보기</summary>
+
+- **2026.11.05** · [OpenAI Cyber Deployment Practitioner](assets/certificates/OpenAI%20Cyber%20Deployment%20Practitioner.pdf) 수료
+- **2026.11.04** · [OpenAI Foundational Knowledge](assets/certificates/OpenAI%20Foundational%20Knowledge.pdf) 수료
+- **2026.11.04** · [OpenAI Technical Practitioner](assets/certificates/OpenAI%20Technical%20Practitioner.pdf) 수료
+- **2026.11.04** · [OpenAI Consultative Solutions Practitioner](assets/certificates/OpenAI%20Consultative%20Solutions%20Practitioner.pdf) 수료
+- **2026.11.04** · [ChatGPT Solutions Practitioner](assets/certificates/ChatGPT%20Solutions%20Practitioner.pdf) 수료
+- **2026.11.04** · [ChatGPT Deployment Practitioner](assets/certificates/ChatGPT%20Deployment%20Practitioner.pdf) 수료
+- **2026.11.04** · [Codex Solutions Practitioner](assets/certificates/Codex%20Solutions%20Practitioner.pdf) 수료
+- **2026.11.04** · [API Deployment Practitioner](assets/certificates/API%20Deployment%20Practitioner.pdf) 수료
+- **2026.11.04** · [OpenAI Cyber Solutions Practitioner](assets/certificates/OpenAI%20Cyber%20Solutions%20Practitioner.pdf) 수료
+
+</details>
+
+### 교육 이력
+
+- **2024** · 우리FIS 아카데미 AI 엔지니어링 3기 수료 — 최종 프로젝트 **우대리**(RAG 대직원 챗봇, Django·OpenSearch·Airflow) 최종 우승
+- **2022.03 ~ 2022.07** · 코드캠프 백엔드 과정 수료 → 온클(Onkul) 기업협업
+- **2021.04 ~ 2021.12** · 언리얼 XR 개발자 과정 수료 (과기정통부 메디치센터)
+- **2014.03 ~ 2020.08** · 중앙대학교 심리학과 졸업
+
+---
+
 ## 🧪 Projects & Interests
-
-### ⭐ Selected Projects — 에이전트 운영부터 AI 평가와 자동화까지
-
-- [**HExoskeleton**](https://github.com/SukbeomH/HExoskeleton) — AI 코딩 에이전트의 작업 세션을 연결하는 플러그인 모음. **router**는 Claude Code 세션을 라우팅하고, **hxsk**는 SPEC → PLAN → EXECUTE → VERIFY 워크플로우를 제공하며 Codex·Hermes도 지원합니다. <sub>`bash` `python stdlib` `Claude Code`</sub>
-- [**RAG-Bench**](https://github.com/SukbeomH/RAG-Bench) — 한국어 PDF RAG 구성을 비교·평가하는 벤치마크. PDF 파서 8종과 검색 파이프라인 조합 60가지를 비교해 프로덕션 구성 선정에 활용합니다. <sub>`LangGraph` `uv workspace` `RAGAS` `K8s`</sub>
-- [**kakao-cli**](https://github.com/SukbeomH/kakao-cli) — Android 카카오톡을 제어하는 CLI·TUI와 웹 기기 콘솔. DB 읽기 전용 조회와 adb UI 조작을 결합하고, redroid를 Docker Compose로 상시 운영합니다. <sub>`Python` `adb` `redroid` `Docker Compose`</sub>
 
 ### 🤖 AI · Agents — 분석과 지식 수집 도구
 
@@ -73,35 +112,6 @@
 - **🎮 기타** — Godot 퍼즐 게임의 레벨 자동 생성·검증, 컨트롤러 햅틱 변환, 사용자 확인을 거치는 이미지 상품검색을 실험합니다.
 
 📌 **Interests** · AI agent orchestration · RAG evaluation · Fail-closed automation · Homelab (Proxmox) · Klipper · e-paper · Quant research · Knowledge ops (Obsidian)
-
----
-
-## 💼 Career
-
-- **2025.01 ~** · SK AX · Cloud · AI Platform Engineer (AI Innovation Lab)
-- **2022.07 ~ 2023.12** · (주) ACGR · Backend Developer
-
-<details>
-<summary><b>📖 History</b></summary>
-
-- **2026.11.05** · OpenAI PartnerU · [OpenAI Cyber Deployment Practitioner](assets/certificates/OpenAI%20Cyber%20Deployment%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [OpenAI Foundational Knowledge](assets/certificates/OpenAI%20Foundational%20Knowledge.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [OpenAI Technical Practitioner](assets/certificates/OpenAI%20Technical%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [OpenAI Consultative Solutions Practitioner](assets/certificates/OpenAI%20Consultative%20Solutions%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [ChatGPT Solutions Practitioner](assets/certificates/ChatGPT%20Solutions%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [ChatGPT Deployment Practitioner](assets/certificates/ChatGPT%20Deployment%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [Codex Solutions Practitioner](assets/certificates/Codex%20Solutions%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [API Deployment Practitioner](assets/certificates/API%20Deployment%20Practitioner.pdf) 수료
-- **2026.11.04** · OpenAI PartnerU · [OpenAI Cyber Solutions Practitioner](assets/certificates/OpenAI%20Cyber%20Solutions%20Practitioner.pdf) 수료
-- **2024** · 우리FIS 아카데미 AI 엔지니어링 3기 수료 — 최종 프로젝트 **우대리**(RAG 대직원 챗봇, Django·OpenSearch·Airflow) 최종 우승
-- **2022.07 ~ 2023.12** · (주) ACGR 백엔드 개발자
-- **2022.03 ~ 2022.07** · 코드캠프 백엔드 과정 수료 → 온클(Onkul) 기업협업
-- **2021.04 ~ 2021.12** · 언리얼 XR 개발자 과정 수료 (과기정통부 메디치센터)
-- **2014.03 ~ 2020.08** · 중앙대학교 심리학과 졸업
-
-</details>
-
-<sub>상세 경력은 [LinkedIn](https://www.linkedin.com/in/sukbeomh)</sub>
 
 ---
 

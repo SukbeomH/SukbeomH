@@ -8,9 +8,9 @@ GitHub 프로필 README(`README.md`)는 **생성물**입니다. 직접 고치지
 content/            사람이 편집하는 내용 (JSON)
   profile.json        이름·역할·소개·현재 관심사·연락처
   stack.json          What I build 기능 목록(capabilities) + 기술 스택 배지 그룹
-  experience.json     경력(회사·직함·기간)과 History. 업무 내용은 싣지 않는다
-  projects.json       공개 프로젝트(그룹별 lead 문구) + 비공개 작업 분야별 요약 + interests
-config/site.json    섹션 순서("---" = 구분선): header → intro → stack → projects → experience → blog, 블로그 RSS, 배너 스타일
+  experience.json     경력(roles), 수료증(certifications), 교육 이력(education). 업무 내용은 싣지 않는다
+  projects.json       대표 프로젝트(selected), 기타 공개 프로젝트(featured), 비공개 작업(private), interests
+config/site.json    섹션 순서("---" = 구분선): header → intro → selectedProjects → stack → experience → education → projects → blog, 블로그 RSS, 배너 스타일
 src/
   cli.js              진입점 (build / --dry-run / --check / --feed-file / --no-feed)
   render.js           섹션 조립
@@ -35,6 +35,9 @@ test/               node:test (외부 의존성 없음)
 테스트 → 빌드 → 변경분 커밋을 수행합니다. RSS를 못 받으면 빌드가 실패하고 README는 그대로 둡니다.
 
 ## 섹션 추가
+
+`experience`는 경력과 LinkedIn 링크를, `education`은 수료 요약·PDF 링크·교육 이력을 표시합니다.
+`selectedProjects`는 소개 바로 뒤에 대표 프로젝트를 표시하고, `projects`는 나머지 작업을 표시합니다.
 
 1. `src/sections/<name>.js` 에 `export default (ctx) => string` 작성 (빈 문자열이면 생략)
 2. `src/sections/index.js` 레지스트리에 등록

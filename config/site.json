@@ -2,11 +2,15 @@
   "sections": [
     "header",
     "intro",
+    "selectedProjects",
+    "---",
     "stack",
     "---",
-    "projects",
-    "---",
     "experience",
+    "---",
+    "education",
+    "---",
+    "projects",
     "---",
     "blog"
   ],
