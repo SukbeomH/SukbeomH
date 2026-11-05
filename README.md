@@ -84,6 +84,15 @@
 <details>
 <summary><b>📖 History</b></summary>
 
+- **2026.11.05** · OpenAI PartnerU · [OpenAI Cyber Deployment Practitioner](assets/certificates/OpenAI%20Cyber%20Deployment%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [OpenAI Foundational Knowledge](assets/certificates/OpenAI%20Foundational%20Knowledge.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [OpenAI Technical Practitioner](assets/certificates/OpenAI%20Technical%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [OpenAI Consultative Solutions Practitioner](assets/certificates/OpenAI%20Consultative%20Solutions%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [ChatGPT Solutions Practitioner](assets/certificates/ChatGPT%20Solutions%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [ChatGPT Deployment Practitioner](assets/certificates/ChatGPT%20Deployment%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [Codex Solutions Practitioner](assets/certificates/Codex%20Solutions%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [API Deployment Practitioner](assets/certificates/API%20Deployment%20Practitioner.pdf) 수료
+- **2026.11.04** · OpenAI PartnerU · [OpenAI Cyber Solutions Practitioner](assets/certificates/OpenAI%20Cyber%20Solutions%20Practitioner.pdf) 수료
 - **2024** · 우리FIS 아카데미 AI 엔지니어링 3기 수료 — 최종 프로젝트 **우대리**(RAG 대직원 챗봇, Django·OpenSearch·Airflow) 최종 우승
 - **2022.07 ~ 2023.12** · (주) ACGR 백엔드 개발자
 - **2022.03 ~ 2022.07** · 코드캠프 백엔드 과정 수료 → 온클(Onkul) 기업협업
