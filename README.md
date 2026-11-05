@@ -1,16 +1,16 @@
 <!-- 자동 생성 파일입니다. 직접 수정하지 말고 content/ 를 고친 뒤 `npm run build` 하세요. -->
 
-![SukbeomH](https://capsule-render.vercel.app/api?type=rounded&height=150&color=timeGradient&text=SukbeomH&section=header&reversal=false&desc=Cloud%20%C2%B7%20AI%20Platform%20Engineer&fontAlignY=45&descAlignY=80&descSize=20)
+![SukbeomH](https://capsule-render.vercel.app/api?type=rounded&height=150&color=timeGradient&text=SukbeomH&section=header&reversal=false&desc=Cloud%20%C2%B7%20Platform%20%C2%B7%20AI%20%C2%B7%20Agent%20Engineer&fontAlignY=45&descAlignY=80&descSize=20)
 
 ## 안녕하세요, 홍석범입니다 👋
 
-**SK AX**에서 Kubernetes 기반 AI 플랫폼을 만듭니다. 심리학에서 출발해 백엔드와 AI 개발을 거쳐, Cloud · AI Platform Engineer로 일하고 있습니다.
+**SK AX**에서 클라우드 인프라와 Kubernetes 기반 AI 플랫폼을 만듭니다. 심리학에서 출발해 백엔드와 AI 개발을 거쳐, **Cloud · Platform · AI · Agent Engineer**로 일하고 있습니다.
 
-업무 밖에서는 **AI 코딩 에이전트를 팀처럼 운영하는 방법**을 실험하며, 자동매매 시스템·홈랩 도구·3D 프린터 펌웨어를 직접 만들고 운영합니다.
+업무 밖에서는 **AI 코딩 에이전트를 팀처럼 운영하는 도구와 워크플로우**를 만듭니다. 이를 활용해 자동매매 시스템·홈랩 도구·3D 프린터 펌웨어를 직접 개발·운영합니다.
 
 운영 자동화에서는 실행 조건이나 결과를 확인할 수 없을 때 멈추는 **fail-closed** 설계를 지향합니다. 구현과 리뷰를 분리하고 실행 결과로 검증합니다.
 
-🔭 **Now** · RAG Quality Evaluation & Serving · Kubernetes AI Infra (GPU · Webhook · Helm) · AI Agent Orchestration · Fail-closed Automation
+🔭 **Now** · Cloud & Kubernetes Platforms · RAG Evaluation & Serving · AI Agent Tools & Orchestration · Fail-closed Automation
 
 📫 [Email](mailto:brent93.dev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sukbeomh) · [Blog](https://veritasgarage.tistory.com)
 
@@ -24,8 +24,9 @@
 
 ## 🛠 What I build
 
-- **Kubernetes 플랫폼** — Admission Webhook(Go), Helm · ArgoCD 배포, GPU 자원 할당 제어, Lease API 분산 락
-- **LLM 애플리케이션** — RAG 파이프라인(LangGraph · Qdrant · OpenSearch), 검색 품질 평가(LLM Judge + Human feedback), 프롬프트 반복 최적화와 출력 제어, LiteLLM 프록시
+- **클라우드·플랫폼** — Admission Webhook(Go), Helm · ArgoCD 배포, GPU 자원 할당 제어, Lease API 분산 락
+- **AI 애플리케이션** — RAG 파이프라인(LangGraph · Qdrant · OpenSearch), 검색 품질 평가(LLM Judge + Human feedback), 프롬프트 반복 최적화와 출력 제어, LiteLLM 프록시
+- **에이전트 도구** — 작업 세션 라우팅, 명세·계획·구현·검증 워크플로우, 지침·스킬·메모리 동기화
 - **검증·자동화** — Playwright E2E(오프라인 번들), 정적 분석 빌드 게이트, CI/CD 설계, fail-closed 운영 자동화
 - **프런트엔드** — React · TypeScript 반응형 화면
 
@@ -53,7 +54,7 @@
 
 ## 💼 Career
 
-- **2025.01 ~ 현재** · SK AX · Cloud · AI Platform Engineer (AI Innovation Lab)
+- **2025.01 ~ 현재** · SK AX · Cloud · Platform · AI · Agent Engineer (AI Innovation Lab)
 - **2022.07 ~ 2023.12** · (주) ACGR · Backend Developer
 
 <sub>상세 경력은 [LinkedIn](https://www.linkedin.com/in/sukbeomh)</sub>

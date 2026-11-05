@@ -1,12 +1,16 @@
 {
   "capabilities": [
     {
-      "title": "Kubernetes 플랫폼",
+      "title": "클라우드·플랫폼",
       "text": "Admission Webhook(Go), Helm · ArgoCD 배포, GPU 자원 할당 제어, Lease API 분산 락"
     },
     {
-      "title": "LLM 애플리케이션",
+      "title": "AI 애플리케이션",
       "text": "RAG 파이프라인(LangGraph · Qdrant · OpenSearch), 검색 품질 평가(LLM Judge + Human feedback), 프롬프트 반복 최적화와 출력 제어, LiteLLM 프록시"
+    },
+    {
+      "title": "에이전트 도구",
+      "text": "작업 세션 라우팅, 명세·계획·구현·검증 워크플로우, 지침·스킬·메모리 동기화"
     },
     {
       "title": "검증·자동화",
