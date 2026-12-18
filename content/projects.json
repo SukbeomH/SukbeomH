@@ -103,17 +103,6 @@
             "OrcaSlicer"
           ],
           "upstream": "cx330-TXY/CxChanger"
-        },
-        {
-          "name": "CrosspointFork",
-          "url": "https://github.com/SukbeomH/CrosspointFork",
-          "summary": "Xteink X4 전자책 리더의 한국어 펌웨어 포크. 한글 폰트 스트리밍·CJK 줄바꿈·TXT 챕터 감지를 확장하고 커뮤니티 기능을 통합했습니다. 원본은 [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader)입니다.",
-          "tags": [
-            "C++",
-            "ESP32",
-            "PlatformIO"
-          ],
-          "upstream": "crosspoint-reader-ko/crosspoint-reader-ko"
         }
       ]
     }

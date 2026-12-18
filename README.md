@@ -93,7 +93,6 @@
 - [**klipperized-LLL-plus-buffer**](https://github.com/SukbeomH/klipperized-LLL-plus-buffer) — Mellow/Fly LLL Plus 필라멘트 버퍼를 Klipper에서 구동하는 플러그인. 압출기 동기화와 홀센서 피드백으로 버퍼 위치를 제어합니다. <sub>`Klipper` `Python` `STM32`</sub>
 - [**bdwidth**](https://github.com/SukbeomH/bdwidth) <sub>fork of [markniu/bdwidth](https://github.com/markniu/bdwidth)</sub> — 필라멘트 폭·이동 센서의 Klipper 연동 포크. USB 데이터 검증과 이상치 필터링을 강화하고 센서 진단 기능을 추가했습니다. <sub>`Klipper` `Python`</sub>
 - [**CxChanger**](https://github.com/SukbeomH/CxChanger) <sub>fork of [cx330-TXY/CxChanger](https://github.com/cx330-TXY/CxChanger)</sub> — 저비용 예열식 다중 핫엔드 툴체인저 프로젝트. 문서와 Klipper 설정을 번역하고 한·영 용어를 정리했습니다. <sub>`Klipper` `OrcaSlicer`</sub>
-- [**CrosspointFork**](https://github.com/SukbeomH/CrosspointFork) <sub>fork of [crosspoint-reader-ko/crosspoint-reader-ko](https://github.com/crosspoint-reader-ko/crosspoint-reader-ko)</sub> — Xteink X4 전자책 리더의 한국어 펌웨어 포크. 한글 폰트 스트리밍·CJK 줄바꿈·TXT 챕터 감지를 확장하고 커뮤니티 기능을 통합했습니다. 원본은 [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader)입니다. <sub>`C++` `ESP32` `PlatformIO`</sub>
 
 ### 🔒 Private work — 이름 없이 분야만
 
