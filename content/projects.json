@@ -1,35 +1,45 @@
 {
   "selected": [
     {
+      "name": "Acta-Ergo-Sum",
+      "url": "https://github.com/SukbeomH/Acta-Ergo-Sum",
+      "summary": "GitHub 커밋과 PR을 연결해 하나의 문제를 어떻게 해결했는지 추적하는 CLI입니다. Codex가 초안에 인용한 근거를 실제 변경과 대조하고, PR과 테스트 기록을 바탕으로 [검토할 사례의 우선순위](https://github.com/SukbeomH/Acta-Ergo-Sum/commit/5fce974d1aa47549adf76e8a86460ee38a5b3f49)를 제안합니다.",
+      "tags": [
+        "Python",
+        "SQLite",
+        "Codex"
+      ]
+    },
+    {
       "name": "HExoskeleton",
       "url": "https://github.com/SukbeomH/HExoskeleton",
-      "summary": "AI 코딩 에이전트의 작업 세션을 연결하는 플러그인 모음. **router**는 Claude Code 세션을 라우팅하고, **hxsk**는 SPEC → PLAN → EXECUTE → VERIFY 워크플로우를 제공하며 Codex·Hermes도 지원합니다.",
+      "summary": "하나의 Claude Code 세션에서 주제별 작업을 분배하고 Codex의 승인 요청을 처리하는 플러그인입니다. 세션 재개가 거절되면 [요청을 보관했다가 다음 실행에 전달합니다](https://github.com/SukbeomH/HExoskeleton/pull/203).",
       "tags": [
-        "bash",
-        "python stdlib",
-        "Claude Code"
+        "Python",
+        "Bash",
+        "Claude Code",
+        "Codex"
       ]
     },
     {
       "name": "RAG-Bench",
       "url": "https://github.com/SukbeomH/RAG-Bench",
-      "summary": "한국어 PDF RAG 구성을 비교·평가하는 벤치마크. PDF 파서 8종과 검색 파이프라인 조합 60가지를 비교해 프로덕션 구성 선정에 활용합니다.",
+      "summary": "한국어 PDF 파서를 비교하고 RAG 검색 전략 60개 조합을 평가하는 도구입니다. 파싱과 정규화를 분리해 서식 규칙이 바뀌어도 [기존 파싱 결과를 재평가](https://github.com/SukbeomH/RAG-Bench/commit/cb0e9d9b7fdebd74e5a7fad03ca74a1ea6b45c7e)할 수 있습니다.",
       "tags": [
         "LangGraph",
-        "uv workspace",
         "RAGAS",
-        "K8s"
+        "Kubernetes"
       ]
     },
     {
       "name": "kakao-cli",
       "url": "https://github.com/SukbeomH/kakao-cli",
-      "summary": "Android 카카오톡을 제어하는 CLI·TUI와 웹 기기 콘솔. DB 읽기 전용 조회와 adb UI 조작을 결합하고, redroid를 Docker Compose로 상시 운영합니다.",
+      "summary": "가상 머신에서 Android 카카오톡을 제어하는 CLI와 웹 콘솔입니다. VPN 경로의 MTU 차이에 맞춰 TCP 세그먼트 크기를 조정했습니다. [테스트 VM에서 7~12초 후 시간 초과가 나던 HTTPS 요청이 약 0.6초 만에 응답했습니다](https://github.com/SukbeomH/kakao-cli/pull/5).",
       "tags": [
         "Python",
-        "adb",
-        "redroid",
-        "Docker Compose"
+        "ADB",
+        "Linux",
+        "Tailscale"
       ]
     }
   ],
@@ -46,16 +56,6 @@
             "LangGraph",
             "FAISS",
             "Streamlit"
-          ]
-        },
-        {
-          "name": "Acta-Ergo-Sum",
-          "url": "https://github.com/SukbeomH/Acta-Ergo-Sum",
-          "summary": "GitHub 활동과 저장소 구조를 LLM이 활용할 수 있는 Markdown 지식베이스로 정리하는 CLI·MCP 서버.",
-          "tags": [
-            "Python",
-            "Typer",
-            "FastMCP"
           ]
         },
         {
@@ -121,33 +121,15 @@
   "private": [
     {
       "area": "📈 자동매매 · 퀀트",
-      "summary": "실계좌 자동매매 시스템을 운영하며, 브로커 변경이나 주문 결과 불명 시 실행을 차단합니다. 별도로 시점별 데이터에 기반한 투자 리서치와 백테스트·페이퍼 트레이딩 파이프라인을 연구합니다."
+      "summary": "자동매매 시스템에서 주문 결과를 확인할 수 없을 때 후속 주문을 차단합니다."
     },
     {
       "area": "🧠 에이전트 인프라",
-      "summary": "여러 코딩 에이전트의 지침·스킬·메모리를 Obsidian에서 동기화합니다. 브라우저 QA, 출처·리비전 추적, 독립 리뷰와 실행 승인을 연결하는 도구를 만듭니다."
-    },
-    {
-      "area": "📚 지식 운영",
-      "summary": "제텔카스텐과 KDC 분류를 적용한 Obsidian 볼트를 기준 저장소로 삼고, NotebookLM으로 출처에 기반한 리서치 내용을 종합합니다."
+      "summary": "여러 코딩 에이전트의 작업 지침과 스킬을 동기화하고 구현과 리뷰를 분리합니다."
     },
     {
       "area": "🏠 홈랩 · 자동화",
       "summary": "Proxmox 홈랩의 상태 점검·자원 관리·원격 접근을 자동화하고 Home Assistant를 연동합니다."
-    },
-    {
-      "area": "🎮 기타",
-      "summary": "Godot 퍼즐 게임의 레벨 자동 생성·검증, 컨트롤러 햅틱 변환, 사용자 확인을 거치는 이미지 상품검색을 실험합니다."
     }
-  ],
-  "interests": [
-    "AI agent orchestration",
-    "RAG evaluation",
-    "Fail-closed automation",
-    "Homelab (Proxmox)",
-    "Klipper",
-    "e-paper",
-    "Quant research",
-    "Knowledge ops (Obsidian)"
   ]
 }

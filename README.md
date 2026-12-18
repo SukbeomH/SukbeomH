@@ -4,31 +4,27 @@
 
 ## 안녕하세요, 홍석범입니다 👋
 
-**SK AX**에서 클라우드 인프라와 Kubernetes 기반 AI 플랫폼을 만듭니다. 심리학에서 출발해 백엔드와 AI 개발을 거쳐, **Cloud · Platform · AI · Agent Engineer**로 일하고 있습니다.
+**SK AX**에서 Kubernetes 기반 AI 플랫폼과 서비스를 개발합니다. GPU 할당을 제어하는 도구와 LLM 게이트웨이를 구축했고, 지금은 **AI 에이전트 평가 데이터**를 관리하고 배포 전 검증을 자동화합니다.
 
-업무 밖에서는 **AI 코딩 에이전트를 팀처럼 운영하는 도구와 워크플로우**를 만듭니다. 이를 활용해 자동매매 시스템·홈랩 도구·3D 프린터 펌웨어를 직접 개발·운영합니다.
-
-운영 자동화에서는 실행 조건이나 결과를 확인할 수 없을 때 멈추는 **fail-closed** 설계를 지향합니다. 구현과 리뷰를 분리하고 실행 결과로 검증합니다.
-
-🔭 **Now** · Cloud & Kubernetes Platforms · RAG Evaluation & Serving · AI Agent Tools & Orchestration · Fail-closed Automation
+개인 프로젝트로는 코딩 에이전트에 작업을 나눠 맡기는 도구와, 여러 커밋에 흩어진 문제 해결 과정을 추적하는 도구를 만듭니다.
 
 📫 [Email](mailto:brent93.dev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sukbeomh) · [Blog](https://veritasgarage.tistory.com)
 
 ## ⭐ Selected Projects
 
-- [**HExoskeleton**](https://github.com/SukbeomH/HExoskeleton) — AI 코딩 에이전트의 작업 세션을 연결하는 플러그인 모음. **router**는 Claude Code 세션을 라우팅하고, **hxsk**는 SPEC → PLAN → EXECUTE → VERIFY 워크플로우를 제공하며 Codex·Hermes도 지원합니다. <sub>`bash` `python stdlib` `Claude Code`</sub>
-- [**RAG-Bench**](https://github.com/SukbeomH/RAG-Bench) — 한국어 PDF RAG 구성을 비교·평가하는 벤치마크. PDF 파서 8종과 검색 파이프라인 조합 60가지를 비교해 프로덕션 구성 선정에 활용합니다. <sub>`LangGraph` `uv workspace` `RAGAS` `K8s`</sub>
-- [**kakao-cli**](https://github.com/SukbeomH/kakao-cli) — Android 카카오톡을 제어하는 CLI·TUI와 웹 기기 콘솔. DB 읽기 전용 조회와 adb UI 조작을 결합하고, redroid를 Docker Compose로 상시 운영합니다. <sub>`Python` `adb` `redroid` `Docker Compose`</sub>
+- [**Acta-Ergo-Sum**](https://github.com/SukbeomH/Acta-Ergo-Sum) — GitHub 커밋과 PR을 연결해 하나의 문제를 어떻게 해결했는지 추적하는 CLI입니다. Codex가 초안에 인용한 근거를 실제 변경과 대조하고, PR과 테스트 기록을 바탕으로 [검토할 사례의 우선순위](https://github.com/SukbeomH/Acta-Ergo-Sum/commit/5fce974d1aa47549adf76e8a86460ee38a5b3f49)를 제안합니다. <sub>`Python` `SQLite` `Codex`</sub>
+- [**HExoskeleton**](https://github.com/SukbeomH/HExoskeleton) — 하나의 Claude Code 세션에서 주제별 작업을 분배하고 Codex의 승인 요청을 처리하는 플러그인입니다. 세션 재개가 거절되면 [요청을 보관했다가 다음 실행에 전달합니다](https://github.com/SukbeomH/HExoskeleton/pull/203). <sub>`Python` `Bash` `Claude Code` `Codex`</sub>
+- [**RAG-Bench**](https://github.com/SukbeomH/RAG-Bench) — 한국어 PDF 파서를 비교하고 RAG 검색 전략 60개 조합을 평가하는 도구입니다. 파싱과 정규화를 분리해 서식 규칙이 바뀌어도 [기존 파싱 결과를 재평가](https://github.com/SukbeomH/RAG-Bench/commit/cb0e9d9b7fdebd74e5a7fad03ca74a1ea6b45c7e)할 수 있습니다. <sub>`LangGraph` `RAGAS` `Kubernetes`</sub>
+- [**kakao-cli**](https://github.com/SukbeomH/kakao-cli) — 가상 머신에서 Android 카카오톡을 제어하는 CLI와 웹 콘솔입니다. VPN 경로의 MTU 차이에 맞춰 TCP 세그먼트 크기를 조정했습니다. [테스트 VM에서 7~12초 후 시간 초과가 나던 HTTPS 요청이 약 0.6초 만에 응답했습니다](https://github.com/SukbeomH/kakao-cli/pull/5). <sub>`Python` `ADB` `Linux` `Tailscale`</sub>
 
 ---
 
 ## 🛠 What I build
 
-- **클라우드·플랫폼** — Admission Webhook(Go), Helm · ArgoCD 배포, GPU 자원 할당 제어, Lease API 분산 락
-- **AI 애플리케이션** — RAG 파이프라인(LangGraph · Qdrant · OpenSearch), 검색 품질 평가(LLM Judge + Human feedback), 프롬프트 반복 최적화와 출력 제어, LiteLLM 프록시
-- **에이전트 도구** — 작업 세션 라우팅, 명세·계획·구현·검증 워크플로우, 지침·스킬·메모리 동기화
-- **검증·자동화** — Playwright E2E(오프라인 번들), 정적 분석 빌드 게이트, CI/CD 설계, fail-closed 운영 자동화
-- **프런트엔드** — React · TypeScript 반응형 화면
+- **Kubernetes 자원 관리** — Go로 Admission Webhook을 구현해 GPU 할당을 제어하고 Helm 배포와 통합 테스트를 구성했습니다.
+- **LLM 서비스** — LiteLLM 게이트웨이를 구축·배포하고 문서 검색 파이프라인을 개발했습니다. 검색 품질은 LLM 평가와 사람의 피드백을 함께 활용해 점검했습니다.
+- **평가 데이터 관리** — 기준일 전후의 데이터를 분리하고, 검토자가 AI 에이전트의 응답 평가에 쓸 항목을 확인하고 승인하는 기능을 구현했습니다.
+- **배포 검증** — 외부 네트워크 없이도 브라우저 테스트를 실행할 수 있도록 Playwright와 실행에 필요한 파일을 묶고 배포 전 검사를 자동화했습니다.
 
 ### ⚡ Primary
 
@@ -37,24 +33,20 @@
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white)
 
 ### 🤖 AI / Data
 
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=for-the-badge&logo=qdrant&logoColor=white)
 ![OpenSearch](https://img.shields.io/badge/OpenSearch-005EB8?style=for-the-badge&logo=opensearch&logoColor=white)
 ![LiteLLM](https://img.shields.io/badge/LiteLLM-6366F1?style=for-the-badge&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=for-the-badge&logo=claude&logoColor=white)
 
 ---
 
 ## 💼 Career
 
-- **2025.01 ~ 현재** · SK AX · Cloud · Platform · AI · Agent Engineer (AI Innovation Lab)
+- **2025.01 ~ 현재** · SK AX · 클라우드 플랫폼 · AI 서비스 개발
 - **2022.07 ~ 2023.12** · (주) ACGR · Backend Developer
 
 <sub>상세 경력은 [LinkedIn](https://www.linkedin.com/in/sukbeomh)</sub>
@@ -94,7 +86,6 @@
 ### 🤖 AI · Agents — 분석과 지식 수집 도구
 
 - [**bok-economic-analyst**](https://github.com/SukbeomH/bok-economic-analyst) — PDF RAG·웹 검색·KOSIS 통계를 결합한 멀티 에이전트 경제 분석 도구. 근거와 출처를 수집하고 분석 결과를 차트로 시각화합니다. <sub>`LangGraph` `FAISS` `Streamlit`</sub>
-- [**Acta-Ergo-Sum**](https://github.com/SukbeomH/Acta-Ergo-Sum) — GitHub 활동과 저장소 구조를 LLM이 활용할 수 있는 Markdown 지식베이스로 정리하는 CLI·MCP 서버. <sub>`Python` `Typer` `FastMCP`</sub>
 - [**chat-ui**](https://github.com/SukbeomH/chat-ui) <sub>fork of [huggingface/chat-ui](https://github.com/huggingface/chat-ui)</sub> — HuggingChat 기반 한국어 채팅 UI. 보안 프록시 검증, 멀티모달 첨부, 대화·디버그 데이터 내보내기를 확장했습니다. <sub>`SvelteKit` `TypeScript`</sub>
 
 ### 🖨️ Hardware · Firmware — 손에 잡히는 하드웨어
@@ -106,13 +97,9 @@
 
 ### 🔒 Private work — 이름 없이 분야만
 
-- **📈 자동매매 · 퀀트** — 실계좌 자동매매 시스템을 운영하며, 브로커 변경이나 주문 결과 불명 시 실행을 차단합니다. 별도로 시점별 데이터에 기반한 투자 리서치와 백테스트·페이퍼 트레이딩 파이프라인을 연구합니다.
-- **🧠 에이전트 인프라** — 여러 코딩 에이전트의 지침·스킬·메모리를 Obsidian에서 동기화합니다. 브라우저 QA, 출처·리비전 추적, 독립 리뷰와 실행 승인을 연결하는 도구를 만듭니다.
-- **📚 지식 운영** — 제텔카스텐과 KDC 분류를 적용한 Obsidian 볼트를 기준 저장소로 삼고, NotebookLM으로 출처에 기반한 리서치 내용을 종합합니다.
+- **📈 자동매매 · 퀀트** — 자동매매 시스템에서 주문 결과를 확인할 수 없을 때 후속 주문을 차단합니다.
+- **🧠 에이전트 인프라** — 여러 코딩 에이전트의 작업 지침과 스킬을 동기화하고 구현과 리뷰를 분리합니다.
 - **🏠 홈랩 · 자동화** — Proxmox 홈랩의 상태 점검·자원 관리·원격 접근을 자동화하고 Home Assistant를 연동합니다.
-- **🎮 기타** — Godot 퍼즐 게임의 레벨 자동 생성·검증, 컨트롤러 햅틱 변환, 사용자 확인을 거치는 이미지 상품검색을 실험합니다.
-
-📌 **Interests** · AI agent orchestration · RAG evaluation · Fail-closed automation · Homelab (Proxmox) · Klipper · e-paper · Quant research · Knowledge ops (Obsidian)
 
 ---
 

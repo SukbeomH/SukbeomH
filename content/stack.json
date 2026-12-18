@@ -1,24 +1,20 @@
 {
   "capabilities": [
     {
-      "title": "클라우드·플랫폼",
-      "text": "Admission Webhook(Go), Helm · ArgoCD 배포, GPU 자원 할당 제어, Lease API 분산 락"
+      "title": "Kubernetes 자원 관리",
+      "text": "Go로 Admission Webhook을 구현해 GPU 할당을 제어하고 Helm 배포와 통합 테스트를 구성했습니다."
     },
     {
-      "title": "AI 애플리케이션",
-      "text": "RAG 파이프라인(LangGraph · Qdrant · OpenSearch), 검색 품질 평가(LLM Judge + Human feedback), 프롬프트 반복 최적화와 출력 제어, LiteLLM 프록시"
+      "title": "LLM 서비스",
+      "text": "LiteLLM 게이트웨이를 구축·배포하고 문서 검색 파이프라인을 개발했습니다. 검색 품질은 LLM 평가와 사람의 피드백을 함께 활용해 점검했습니다."
     },
     {
-      "title": "에이전트 도구",
-      "text": "작업 세션 라우팅, 명세·계획·구현·검증 워크플로우, 지침·스킬·메모리 동기화"
+      "title": "평가 데이터 관리",
+      "text": "기준일 전후의 데이터를 분리하고, 검토자가 AI 에이전트의 응답 평가에 쓸 항목을 확인하고 승인하는 기능을 구현했습니다."
     },
     {
-      "title": "검증·자동화",
-      "text": "Playwright E2E(오프라인 번들), 정적 분석 빌드 게이트, CI/CD 설계, fail-closed 운영 자동화"
-    },
-    {
-      "title": "프런트엔드",
-      "text": "React · TypeScript 반응형 화면"
+      "title": "배포 검증",
+      "text": "외부 네트워크 없이도 브라우저 테스트를 실행할 수 있도록 Playwright와 실행에 필요한 파일을 묶고 배포 전 검사를 자동화했습니다."
     }
   ],
   "groups": [
@@ -49,11 +45,6 @@
           "label": "Helm",
           "logo": "helm",
           "color": "0F1689"
-        },
-        {
-          "label": "Terraform",
-          "logo": "terraform",
-          "color": "844FBA"
         }
       ]
     },
@@ -64,16 +55,6 @@
           "label": "LangGraph",
           "logo": "langgraph",
           "color": "1C3C3C"
-        },
-        {
-          "label": "LangChain",
-          "logo": "langchain",
-          "color": "1C3C3C"
-        },
-        {
-          "label": "FastAPI",
-          "logo": "fastapi",
-          "color": "009688"
         },
         {
           "label": "Qdrant",
@@ -93,11 +74,6 @@
           "label": "SQLite",
           "logo": "sqlite",
           "color": "003B57"
-        },
-        {
-          "label": "Claude Code",
-          "logo": "claude",
-          "color": "D97757"
         }
       ]
     }
