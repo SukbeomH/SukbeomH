@@ -7,7 +7,7 @@ GitHub 프로필 README(`README.md`)는 **생성물**입니다. 직접 고치지
 ```
 content/            사람이 편집하는 내용 (JSON)
   profile.json        이름·역할·소개·현재 관심사·연락처
-  stack.json          What I build 기능 목록(capabilities) + 기술 스택 배지 그룹
+  stack.json          What I build 업무 경험(capabilities), 별도 개발 경험(additional), 기술 스택 배지 그룹
   experience.json     경력(roles), 수료증(certifications), 교육 이력(education). 업무 내용은 싣지 않는다
   projects.json       대표 프로젝트(selected), 기타 공개 프로젝트(featured), 비공개 작업(private), interests
 config/site.json    섹션 순서("---" = 구분선): header → intro → selectedProjects → stack → experience → education → projects → blog, 블로그 RSS, 배너 스타일
