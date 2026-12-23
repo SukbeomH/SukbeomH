@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseRss, isoDate } from "../src/lib/rss.js";
+import { parseRss, isoDate, loadFeed } from "../src/lib/rss.js";
 
 const xml = readFileSync(new URL("./fixtures/feed.xml", import.meta.url), "utf8");
 
@@ -18,4 +18,20 @@ test("isoDate: 피드 시간대 기준 날짜를 유지한다", () => {
   assert.equal(isoDate("Wed, 7 May 2025 00:30:00 +0900"), "2025-05-07");
   assert.equal(isoDate("Tue, 06 May 2025 23:30:00 -0500"), "2025-05-06");
   assert.equal(isoDate("garbage"), null);
+});
+
+test("loadFeed: 네트워크 오류, HTTP 오류, 빈 피드 후 마지막 재시도에서 복구한다", async (t) => {
+  const delays = [];
+  let attempts = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    attempts++;
+    if (attempts === 1) throw new Error("fetch failed");
+    if (attempts === 2) return new Response("", { status: 503 });
+    if (attempts === 3) return new Response("<rss/>");
+    return new Response(xml);
+  });
+  const posts = await loadFeed({ url: "https://example.org/rss", wait: (ms) => delays.push(ms) });
+  assert.deepEqual(delays, [1000, 2000, 4000]);
+  assert.equal(attempts, 4);
+  assert.deepEqual(posts, parseRss(xml));
 });

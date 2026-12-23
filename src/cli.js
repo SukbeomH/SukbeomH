@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 
 import { loadContent } from "./lib/load.js";
 import { loadFeed } from "./lib/rss.js";
+import { previousBlogList } from "./sections/blog.js";
 import { render } from "./render.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -21,15 +22,25 @@ const { values: opts } = parseArgs({
 
 async function main() {
   const content = loadContent(ROOT);
-  const posts = opts["no-feed"]
-    ? []
-    : await loadFeed({ url: content.site.blog.rss, file: opts["feed-file"] });
+  const current = existsSync(README) ? readFileSync(README, "utf8") : "";
+  let posts = [];
+  let previousList = "";
+  if (!opts["no-feed"]) {
+    const file = opts["feed-file"];
+    try {
+      posts = await loadFeed({ url: content.site.blog.rss, file });
+    } catch (err) {
+      if (file) throw err;
+      previousList = previousBlogList(current);
+      if (!previousList) throw new Error(`RSS: ${err.message}. No previous blog list to keep.`);
+      console.warn(`RSS: ${err.message}. Keeping previous blog list.`);
+    }
+  }
 
-  const readme = render({ ...content, posts });
+  const readme = render({ ...content, posts, previousList });
 
   if (opts["dry-run"]) return void process.stdout.write(readme);
 
-  const current = existsSync(README) ? readFileSync(README, "utf8") : "";
   if (opts.check) {
     if (current !== readme) {
       console.error("README.md is out of date. Run `npm run build`.");
@@ -40,7 +51,8 @@ async function main() {
 
   if (current === readme) return void console.log("README.md unchanged.");
   writeFileSync(README, readme, "utf8");
-  console.log(`README.md written (${Math.min(posts.length, content.site.blog.maxPosts)} posts).`);
+  const summary = previousList ? "blog list preserved" : `${Math.min(posts.length, content.site.blog.maxPosts)} posts`;
+  console.log(`README.md written (${summary}).`);
 }
 
 main().catch((err) => {

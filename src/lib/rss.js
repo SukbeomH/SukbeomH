@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import { readFile } from "node:fs/promises";
 import { decodeEntities } from "./escape.js";
 
@@ -36,15 +37,28 @@ export function parseRss(xml) {
     .filter((it) => it.title && /^https?:\/\//.test(it.link));
 }
 
-/** 피드를 가져온다. 실패 시 예외를 던진다 (README를 빈 목록으로 덮어쓰지 않기 위해). */
-export async function loadFeed({ url, file, timeoutMs = 15000 }) {
-  if (file) return parseRss(await readFile(file, "utf8"));
+async function fetchPosts(url, timeoutMs) {
   const res = await fetch(url, {
     headers: { Accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.1" },
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw new Error(`RSS ${url} -> HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
   const items = parseRss(await res.text());
-  if (items.length === 0) throw new Error(`RSS ${url} -> no items parsed`);
+  if (items.length === 0) throw new Error(`${url} -> no items parsed`);
   return items;
+}
+
+const retryDelays = [1000, 2000, 4000];
+
+export async function loadFeed({ url, file, timeoutMs = 15000, wait = sleep }) {
+  if (file) return parseRss(await readFile(file, "utf8"));
+  for (const [index, delay] of retryDelays.entries()) {
+    try {
+      return await fetchPosts(url, timeoutMs);
+    } catch (err) {
+      console.warn(`RSS: ${err.message} (retry ${index + 1}/${retryDelays.length} in ${delay}ms)`);
+      await wait(delay);
+    }
+  }
+  return fetchPosts(url, timeoutMs);
 }
