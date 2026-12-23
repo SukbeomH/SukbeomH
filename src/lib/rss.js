@@ -1,3 +1,5 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
 import { readFile } from "node:fs/promises";
 import { decodeEntities } from "./escape.js";
@@ -37,28 +39,64 @@ export function parseRss(xml) {
     .filter((it) => it.title && /^https?:\/\//.test(it.link));
 }
 
-async function fetchPosts(url, timeoutMs) {
+function validatedPosts(xml) {
+  const items = parseRss(xml);
+  if (!items.length) throw Object.assign(new Error("no items parsed"), { code: "EMPTY_FEED" });
+  return items;
+}
+
+function checkStatus(status) {
+  if (status < 200 || status >= 300) {
+    throw Object.assign(new Error(`HTTP ${status}`), { code: `HTTP_${status}` });
+  }
+}
+
+async function fetchXml(url, timeoutMs) {
   const res = await fetch(url, {
     headers: { Accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.1" },
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
-  const items = parseRss(await res.text());
-  if (items.length === 0) throw new Error(`${url} -> no items parsed`);
-  return items;
+  checkStatus(res.status);
+  return res.text();
+}
+
+const run = promisify(execFile);
+
+async function curlXml(url) {
+  // 응답 본문과 마지막 HTTP 상태 코드를 함께 받아 리다이렉트 이후의 상태를 확인한다.
+  const { stdout } = await run("curl", [
+    "--disable", "--silent", "--show-error", "--location", "--proto", "=https",
+    "--connect-timeout", "20", "--max-time", "30", "--write-out", "\\n%{http_code}", "--", url,
+  ], { maxBuffer: 10 * 1024 * 1024, timeout: 32000 });
+  const boundary = stdout.lastIndexOf("\n");
+  if (boundary < 0 || !/^\d{3}$/.test(stdout.slice(boundary + 1))) throw new Error("Invalid curl output");
+  checkStatus(Number(stdout.slice(boundary + 1)));
+  return stdout.slice(0, boundary);
 }
 
 const retryDelays = [1000, 2000, 4000];
 
-export async function loadFeed({ url, file, timeoutMs = 15000, wait = sleep }) {
-  if (file) return parseRss(await readFile(file, "utf8"));
-  for (const [index, delay] of retryDelays.entries()) {
+export async function loadFeed({ url, file, timeoutMs = 15000, wait = sleep, onAttempt = () => {} }) {
+  if (file) return validatedPosts(await readFile(file, "utf8"));
+  const host = new URL(url).hostname;
+  const limit = retryDelays.length + 1;
+  for (let i = 0; i <= limit; i++) {
+    const fallback = i === limit;
+    const method = fallback ? "curl" : "fetch";
+    const start = performance.now();
+    let code = "OK";
     try {
-      return await fetchPosts(url, timeoutMs);
+      return validatedPosts(await (fallback ? curlXml(url) : fetchXml(url, timeoutMs)));
     } catch (err) {
-      console.warn(`RSS: ${err.message} (retry ${index + 1}/${retryDelays.length} in ${delay}ms)`);
-      await wait(delay);
+      code = err.cause?.code || err.cause?.errors?.[0]?.code || err.code || err.name;
+      if (typeof code === "number") code = fallback ? `CURL_${code}` : err.name;
+      if (fallback) throw new Error(`curl failed (${code})`, { cause: err });
+    } finally {
+      const ms = Math.round(performance.now() - start);
+      const attempt = fallback ? "1/1" : `${i + 1}/${limit}`;
+      console.error(`[RSS] ${host} ${method} ${attempt} ${ms}ms ${code}`);
+      onAttempt({ method, ms, code });
     }
+    if (i < retryDelays.length) await wait(retryDelays[i]);
   }
-  return fetchPosts(url, timeoutMs);
 }

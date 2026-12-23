@@ -22,6 +22,7 @@ test("isoDate: 피드 시간대 기준 날짜를 유지한다", () => {
 
 test("loadFeed: 네트워크 오류, HTTP 오류, 빈 피드 후 마지막 재시도에서 복구한다", async (t) => {
   const delays = [];
+  const codes = [];
   let attempts = 0;
   t.mock.method(globalThis, "fetch", async () => {
     attempts++;
@@ -30,7 +31,12 @@ test("loadFeed: 네트워크 오류, HTTP 오류, 빈 피드 후 마지막 재�
     if (attempts === 3) return new Response("<rss/>");
     return new Response(xml);
   });
-  const posts = await loadFeed({ url: "https://example.org/rss", wait: (ms) => delays.push(ms) });
+  const posts = await loadFeed({
+    url: "https://example.org/rss",
+    wait: (ms) => delays.push(ms),
+    onAttempt: ({ code }) => codes.push(code),
+  });
+  assert.deepEqual(codes, ["Error", "HTTP_503", "EMPTY_FEED", "OK"]);
   assert.deepEqual(delays, [1000, 2000, 4000]);
   assert.equal(attempts, 4);
   assert.deepEqual(posts, parseRss(xml));
